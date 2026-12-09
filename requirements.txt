@@ -1,0 +1,11 @@
+torch
+numpy
+scikit-learn
+fastapi
+uvicorn
+websockets
+optuna
+yowasp-yosys
+gdstk
+pytest
+httpx

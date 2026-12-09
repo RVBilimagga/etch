@@ -1,0 +1,11 @@
+{
+  "_note": "Frozen. Ports: first matching [lo, hi, code] wins. length/ttl/window: code = number of edges <= value. length/window edges are class-balanced quantiles of generated traffic rounded to protocol boundaries; ttl edges sit between OS defaults 32/64/128/255.",
+  "dst_port": [[0, 0, 0], [80, 80, 1], [443, 443, 1], [8080, 8080, 1], [8443, 8443, 1],
+               [20, 23, 2], [3389, 3389, 2], [5900, 5900, 2],
+               [53, 53, 3], [123, 123, 3], [137, 138, 3], [161, 161, 3], [1900, 1900, 3], [5353, 5353, 3],
+               [1, 1023, 4], [1024, 9999, 5], [10000, 49151, 6], [49152, 65535, 7]],
+  "src_port": [[0, 0, 0], [1, 1023, 1], [1024, 32767, 2], [32768, 65535, 3]],
+  "length": [40, 44, 52, 60, 100, 800, 1300],
+  "ttl": [33, 65, 129],
+  "window": [1025, 16384, 60000]
+}

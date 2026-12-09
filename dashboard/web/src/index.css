@@ -1,0 +1,192 @@
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import 'tailwindcss';
+
+/* `dark:` follows the class the inline script in index.html puts on <html> (system / light / dark). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Geist-style tokens. Light values here, dark overrides on html.dark below: every section, chart and
+   code view reads these names, so the whole app re-themes from this file. Three signal hues only:
+   attack (red), benign (green), live (blue). All text pairs are WCAG AA on paper, sheet and well. */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
+
+  --color-paper: #ffffff;     /* page canvas */
+  --color-sheet: #fafafa;     /* raised surface */
+  --color-well: #f0f0f0;      /* tracks, insets */
+  --color-ink: #171717;
+  --color-ink-2: #4d4d4d;     /* 8.1:1 on sheet */
+  --color-mute: #6b6b6b;      /* 5.1:1 on sheet */
+  --color-rule: #ebebeb;
+  --color-rule-2: #dcdcdc;
+  --color-rule-3: #b5b5b5;    /* hover borders, registration marks */
+  --color-hover: rgb(0 0 0 / 0.045);
+  --color-on-ink: #ffffff;    /* text on an ink fill */
+  --color-attack: #dc3d43;
+  --color-attack-ink: #c62a2f;
+  --color-attack-tint: rgb(220 61 67 / 0.09);
+  --color-benign: #0a7c5d;
+  --color-benign-tint: rgb(10 124 93 / 0.09);
+  --color-live: #0062d1;
+  --color-live-tint: rgb(0 98 209 / 0.07);
+  --color-code: #ffffff;
+  --color-code-com: #6b6b6b;
+  --color-code-num: #0062d1;
+  --color-code-kw: #c2185b;
+  --color-ramp-0: #a8a8a8;    /* fmax ramp in the Pareto plot: slow → fast */
+  --color-ramp-1: #7d7d7d;
+  --color-ramp-2: #4d4d4d;
+  --color-ramp-3: #171717;
+
+  --text-2xs: 11px;
+  --text-2xs--line-height: 14px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html.dark {
+  --color-paper: #000000;
+  --color-sheet: #0a0a0a;
+  --color-well: #171717;
+  --color-ink: #ededed;
+  --color-ink-2: #a1a1a1;
+  --color-mute: #8f8f8f;      /* 6.1:1 on sheet */
+  --color-rule: #1f1f1f;
+  --color-rule-2: #2e2e2e;
+  --color-rule-3: #4d4d4d;
+  --color-hover: rgb(255 255 255 / 0.06);
+  --color-on-ink: #0a0a0a;
+  --color-attack: #f2555a;
+  --color-attack-ink: #ff7b7f;
+  --color-attack-tint: rgb(242 85 90 / 0.12);
+  --color-benign: #2fd3a6;
+  --color-benign-tint: rgb(47 211 166 / 0.12);
+  --color-live: #4ca2ff;
+  --color-live-tint: rgb(76 162 255 / 0.12);
+  --color-code: #050505;
+  --color-code-com: #8a8a8a;
+  --color-code-num: #7cc4ff;
+  --color-code-kw: #ff8fb3;
+  --color-ramp-0: #5e5e5e;
+  --color-ramp-1: #8a8a8a;
+  --color-ramp-2: #b8b8b8;
+  --color-ramp-3: #ededed;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01' on;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 108px;
+    scroll-behavior: smooth;
+  }
+  html.dark { color-scheme: dark; }
+  @media (width >= 64rem) { html { scroll-padding-top: 72px; } }
+  body { min-width: 320px; }
+  ::selection { background: var(--color-live); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-live); outline-offset: 2px; }
+  button, select, input { font: inherit; color: inherit; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  /* large figures: sans, tabular, tight */
+  .stat { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.035em; font-weight: 500; }
+}
+
+@layer components {
+  /* small mono caps label */
+  .anno { font-family: var(--font-mono); font-size: 11px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-mute); }
+  /* endpoint chip, e.g. GET /api/runs/{id} */
+  .endpoint {
+    display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid var(--color-rule-2); border-radius: 9999px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-2); white-space: nowrap; background: var(--color-sheet);
+  }
+
+  .field {
+    height: 36px; padding: 0 12px; background: var(--color-paper); border: 1px solid var(--color-rule-2);
+    border-radius: 8px; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field:hover:not(:disabled) { border-color: var(--color-rule-3); }
+  .field:focus-visible { outline: none; border-color: var(--color-live); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-live) 25%, transparent); }
+  .field:disabled { opacity: 0.6; }
+  .field[aria-invalid='true'] { border-color: var(--color-attack); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-attack) 18%, transparent); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px;
+    border: 1px solid var(--color-rule-2); border-radius: 9999px; background: var(--color-paper); color: var(--color-ink);
+    font-size: 14px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
+    transition: background-color 150ms, color 150ms, border-color 150ms, transform 120ms var(--ease-out);
+  }
+  .btn:hover:not(:disabled) { background: var(--color-well); border-color: var(--color-rule-3); }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--color-ink); color: var(--color-on-ink); border-color: var(--color-ink); }
+  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-ink) 86%, var(--color-paper)); border-color: transparent; color: var(--color-on-ink); }
+  .btn-sm { height: 30px; padding: 0 12px; font-size: 13px; }
+  .btn-lg { height: 44px; padding: 0 22px; font-size: 15px; }
+  /* toggled-on state for preset chips */
+  .btn[aria-pressed='true'] { background: var(--color-ink); color: var(--color-on-ink); border-color: var(--color-ink); }
+
+  /* one card language: 12px radius, 1px rule, sheet fill */
+  .card { border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-sheet); }
+
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-rule-3) transparent; }
+}
+
+/* page scrollbar follows the theme */
+html { scrollbar-color: var(--color-rule-3) var(--color-paper); }
+
+/* theme switch: suppress every transition for one frame so colours swap at once, never half-way */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+/* live pulse for status dots */
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.55 } 100% { transform: scale(2.6); opacity: 0 } }
+.live-dot { position: relative; }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: 9999px; background: currentColor; animation: pulse-ring 1.6s ease-out infinite; }
+
+/* Small enter for items appended to a live stream. Starts visible enough to read (opacity .4) and is short,
+   so a throttled or paused animation can never hide content. */
+@keyframes rise { from { opacity: 0.4; transform: translateY(6px) } to { opacity: 1; transform: none } }
+.rise { animation: rise 260ms var(--ease-out) both; }
+/* hero entrance on first paint, staggered via --d */
+@keyframes enter { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.enter { animation: enter 640ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+
+/* Section reveal, fail-open: content is fully visible by default. Where scroll-driven animations exist the
+   heading block drifts up as it enters; it is tied to scroll position, not time, so it can never be caught
+   mid-fade when scrolling stops, and anything already in view is at rest. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes drift { from { opacity: 0.35; transform: translateY(18px) } to { opacity: 1; transform: none } }
+    .reveal { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  }
+}
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+.shader-in { animation: fade-in 1400ms ease-out 150ms both; }
+
+/* hero die: a thin scan line crossing the real placement */
+@keyframes scan { from { transform: translateX(-10%) } to { transform: translateX(110%) } }
+.scan { animation: scan 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+/* hero terminal: lines print once */
+@keyframes print { from { opacity: 0; transform: translateX(-4px) } to { opacity: 1; transform: none } }
+.print { animation: print 360ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+
+@keyframes stripes { to { background-position: 24px 0 } }
+.progress-stripes {
+  background-image: repeating-linear-gradient(-45deg, var(--color-live) 0 4px, color-mix(in srgb, var(--color-live) 35%, transparent) 4px 8px);
+  background-size: 24px 100%;
+  animation: stripes 700ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .live-dot::after, .scan { display: none; }
+}

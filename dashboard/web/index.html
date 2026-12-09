@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/etch.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark light" />
+    <title>ETCH — neural firewall compiler</title>
+    <script>
+      // Theme before first paint: localStorage 'etch-theme' = system | light | dark (default system).
+      (function () {
+        var p = 'system'
+        try { p = localStorage.getItem('etch-theme') || 'system' } catch (e) {}
+        var d = p === 'dark' || (p !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        var r = document.documentElement
+        r.classList.toggle('dark', d)
+        r.classList.toggle('light', !d)
+        document.querySelector('meta[name=theme-color]').setAttribute('content', d ? '#000000' : '#ffffff')
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

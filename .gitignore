@@ -1,0 +1,15 @@
+runs/*
+!runs/demo/
+!runs/agent_latest.json
+data/dataset.npz
+__pycache__/
+node_modules/
+dashboard/web/dist/
+.pytest_cache/
+.env
+demo/*.mp4
+demo/frames/
+.vercel/
+etch_flow/pdk/*.lib
+.playwright-mcp/
+.claude/
