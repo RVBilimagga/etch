@@ -21,8 +21,8 @@ The dashboard shows the whole flow live: etch a model, inspect the Verilog and t
 **Tech stack:**
 Python, PyTorch, Verilog, Yosys, ABC, SkyWater SKY130 PDK, Icarus Verilog, gdstk, Optuna, Groq, FastAPI, WebSockets, React, TypeScript, Vite, Tailwind CSS, three.js
 
-**Repository:** (GitHub URL after push)
+**Repository:** https://github.com/RVBilimagga/etch
 
-**Live demo:** (Vercel URL after deploy)
+**Live demo:** https://etch-sooty-two.vercel.app
 
-**Demo video:** (link after upload)
+**Demo video:** https://github.com/RVBilimagga/etch/releases/download/v1.0/etch_demo.mp4
